@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAMMAL OPPAM | Strangers Camping Program</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f9f8f3;
+    color:#2f3a2f;
+    overflow-x:hidden;
+}
+
+img{
+    -webkit-user-drag:none;
+    user-select:none;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:8px 2%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:transparent;
+    z-index:1000;
+    transition: transform 0.4s ease;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    height:40px;
+    transform:scale(3.0);
+    transform-origin:center;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#2f5d50;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+    url('https://i.postimg.cc/3N2xbg0h/pexels-lamkien-35301009.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:0 20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:700px;
+    margin:auto;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 35px;
+    background:#2f5d50;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#5d8f57;
+    transform:translateY(-3px);
+}
+
+/* SECTION */
+
+section{
+    padding:100px 10%;
+}
+
+.experience-section{
+    position:relative;
+    background:
+        linear-gradient(
+            rgba(47,93,80,0.75),
+            rgba(47,93,80,0.75)
+        ),
+        url('https://i.postimg.cc/3N2xbg0h/pexels-lamkien-35301009.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.experience-section .section-title h2{
+    color:white;
+}
+
+.experience-section .section-title p{
+    color:rgba(255,255,255,0.8);
+}
+
+.section-title h2{
+    font-size:2.5rem;
+    color:#2f5d50;
+}
+
+.section-title p{
+    color:#666;
+    margin-top:10px;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about-text p{
+    line-height:1.9;
+    color:#555;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:24px;
+
+    padding:35px;
+    color:white;
+
+    box-shadow:0 8px 32px rgba(0,0,0,.15);
+    transition:all .4s ease;
+}
+
+.card h3{
+    color:#2f5d50;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:rgba(255,255,255,0.85);
+}
+
+.card:hover{
+    transform:translateY(-12px) rotate(0deg) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,.25),
+               0 0 30px rgba(255,255,255,.15);
+}
+
+.icon{
+    font-size:3rem;
+    color:#2f5d50;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:white;
+}
+
+/* GALLERY */
+
+/* CAMP ALBUMS */
+
+.album-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.album-card{
+    position:relative;
+
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.35s;
+
+    opacity:0;
+    transform:translateY(50px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.album-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.album-card:hover{
+    transform:translateY(-8px);
+}
+
+.album-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+
+    transition:
+        transform .6s ease,
+        filter .6s ease;
+
+    filter:brightness(.9);
+}
+
+.album-overlay{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:25px;
+
+    background:
+        linear-gradient(
+            transparent 40%,
+            rgba(0,0,0,.8)
+        );
+
+    color:white;
+}
+
+.album-card:hover img{
+    transform:scale(1.08);
+    filter:brightness(1);
+}
+
+.album-overlay h3{
+    margin-bottom:8px;
+    font-size:1.5rem;
+    color:white;
+}
+
+.album-overlay p{
+    color:rgba(255,255,255,.85);
+    font-size:.95rem;
+}
+
+.album-card:nth-child(1){
+    transition-delay:0.1s;
+}
+
+.album-card:nth-child(2){
+    transition-delay:0.3s;
+}
+
+.album-card:nth-child(3){
+    transition-delay:0.5s;
+}
+
+/* GALLERY POPUP */
+
+.album-modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.95);
+    z-index:9999;
+    display:none;
+    overflow-y:auto;
+    padding:60px 8%;
+}
+
+.album-modal.active{
+    display:block;
+}
+
+.close-gallery{
+    position:fixed;
+    right:25px;
+    top:20px;
+    font-size:40px;
+    color:#fff;
+    cursor:pointer;
+}
+
+.modal-title{
+    color:#fff;
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2rem;
+}
+
+.modal-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.modal-gallery img{
+    width:100%;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.modal-gallery img:hover{
+    transform:scale(1.03);
+}
+
+/* IMAGE VIEWER */
+
+.image-viewer{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+}
+
+.image-viewer.active{
+    display:flex;
+}
+
+.image-viewer img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:20px;
+}
+
+.close-image{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* CTA */
+
+.cta{
+    background:
+    linear-gradient(
+    135deg,
+    #2f5d50,
+    #4d7c68
+);
+    color:white;
+    text-align:center;
+    border-radius:30px;
+    padding:70px 30px;
+}
+
+.cta h2{
+    font-size:2.5rem;
+}
+
+.cta-text{
+    text-align:center;
+    white-space:pre-line;
+    max-width:700px;
+    margin:30px auto;
+    line-height:1.8;
+}
+
+.cta .btn{
+    background:white;
+    color:#2f5d50;
+}
+
+/* CONTACT */
+
+.contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:#eef3ee;
+}
+
+.contact button{
+    background:#2f5d50;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.whatsapp-btn{
+    display:inline-block;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    padding:14px 25px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.whatsapp-btn:hover{
+    background:#1ebe5d;
+    transform:translateY(-2px);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+}
+
+.about img,
+.about-text{
+    opacity:0;
+    transition:all 1s ease;
+}
+
+.about img{
+    transform:translateX(-80px);
+}
+
+.about-text{
+    transform:translateX(80px);
+}
+
+.about.show img,
+.about.show .about-text{
+    opacity:1;
+    transform:translateX(0);
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.about,
+.contact{
+    grid-template-columns:1fr;
+}
+
+nav ul{
+    display:none;
+}
+}
+</style>
+
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy"
+content="
+default-src 'self';
+base-uri 'self';
+img-src 'self' https://i.postimg.cc data:;
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+font-src 'self' https://fonts.gstatic.com;
+script-src 'self' 'unsafe-inline';
+form-action 'self' https://formsubmit.co;
+frame-ancestors 'none';
+">
+
+<meta name="description"
+content="Nammal Oppam strangers camping community in Kerala. Connect with nature, make friends, and create unforgettable memories.">
+
+<meta name="keywords"
+content="camping Kerala, strangers camp, trekking Kerala, community camping">
+
+<meta property="og:title"
+content="NAMMAL OPPAM">
+
+<meta property="og:description"
+content="Where Me Becomes We">
+
+<meta property="og:image"
+content="https://i.postimg.cc/3N2xbg0h/pexels-lamkien-35301009.jpg">
+</head>
+
+<body>
+
+<nav id="navbar">
+    <div class="logo">
+    <img
+    id="logoImage"
+    src="https://i.postimg.cc/rmTzx21S/IMG-5141.png"
+    alt="Nammal Oppam Logo">
+</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Where Me Becomes We</h1>
+
+        <p>
+            NAMMAL OPPAM is a unique strangers camping community
+            where people from different backgrounds come together,
+            connect with nature, share experiences, and create
+            unforgettable memories under the stars.
+        </p>
+
+        <a href="#contact" class="btn">Join Our Next Camp</a>
+    </div>
+
+</section>
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>Why Nammal Oppam</h2>
+        <p>Building friendships through adventure.</p>
+    </div>
+
+    <div class="about">
+
+        <img
+	src="https://i.postimg.cc/9f18ZSLs/IMG-1485-jpg.jpg"
+	alt="Nammal Oppam Camp">
+
+        <div class="about-text">
+            <p>
+               We're not selling you a campsite. We're building a culture. Come solo, leave with friends who know your campfire stories. Everything we plan - from games to hikes to cooking together - is designed to turn strangers into Nammalloppam.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="experience" class="experience-section">
+
+    <div class="section-title">
+        <h2>What You'll Experience</h2>
+        <p>More than a camp. It's a community.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="icon">🏕</div>
+            <h3>Nature Camping</h3>
+            <p>Escape city life and reconnect with nature.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔥</div>
+            <h3>Campfire Nights</h3>
+            <p>Stories, music, laughter, and meaningful conversations.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🥾</div>
+            <h3>Adventure Activities</h3>
+            <p>Trekking, exploration, and group challenges.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>New Friendships</h3>
+            <p>Meet amazing people and build genuine connections.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="gallery">
+
+    <div class="section-title">
+        <h2> Camp Memories</h2>
+        <p>Explore memories from every Nammal Oppam adventure.</p>
+    </div>
+
+    <div class="album-grid" id="albumGrid"></div>
+
+</section>
+
+<section>
+
+    <div class="cta">
+        <h2>The Best Stories Begin With A Simple Yes</h2>
+
+        <p class="cta-text">
+        One weekend.
+        A few strangers.
+        Hundreds of memories.
+
+        The next camp is waiting for you.
+        </p>
+
+        <a href="#contact" class="btn">Reserve Your Spot</a>
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Ready to join the next adventure? Reach out anytime.</p>
+    </div>
+
+    <div class="contact">
+
+        <div>
+
+            <h3>Get In Touch</h3>
+            <br>
+
+            <p>📍 Kerala, India</p>
+            <br>
+
+            <p>📞 +91 97469 12403</p>
+            <br>
+
+            <p>
+            ✉️
+            <a href="mailto:nammalloppam@gmail.com">
+            nammalloppam@gmail.com
+            </a>
+            </p>
+
+            <br><br>
+
+            <a href="https://wa.me/919746912403"
+   	       target="_blank"
+   	       rel="noopener noreferrer"
+  	       class="whatsapp-btn">
+                💬 Chat on WhatsApp
+            </a>
+
+        </div>
+
+        <form
+            action="https://formsubmit.co/nammalloppam@gmail.com"
+            method="POST"
+        >
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+            >
+
+            <input
+                type="text"
+                name="_honey"
+                style="display:none"
+	    >
+
+	    <input
+		type="hidden"
+		name="_next"
+		value="https://offline104702-boop.github.io/nammal-oppam//thank-you.html"
+	    >
+
+            <textarea
+                rows="5"
+                name="message"
+                placeholder="Message"
+                required
+            ></textarea>
+
+            <input
+                type="hidden"
+                name="_subject"
+                value="New Nammal Oppam Enquiry"
+            >
+
+            <input
+                type="hidden"
+                name="_captcha"
+                value="true"
+            >
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    © NAMMAL OPPAM. All Rights Reserved.
+</footer>
+
+<!-- ALBUM POPUP -->
+
+<div class="album-modal" id="albumModal">
+
+    <span class="close-gallery" onclick="closeAlbum()">×</span>
+
+    <h2 class="modal-title" id="albumTitle"></h2>
+
+    <div class="modal-gallery" id="albumGallery"></div>
+
+</div>
+
+<!-- IMAGE VIEWER -->
+
+<div class="image-viewer" id="imageViewer">
+
+    <span class="close-image" onclick="closeImage()">×</span>
+
+    <img id="viewerImage">
+
+</div>
+
+<script>
+
+let albums = {};
+
+fetch("albums.json")
+    .then(res => res.json())
+    .then(data => {
+
+        albums = data;
+
+        const albumGrid =
+            document.getElementById("albumGrid");
+
+        albumGrid.innerHTML = "";
+
+        Object.keys(albums).forEach(albumKey => {
+
+            const cover =
+                albums[albumKey].images[0] || "";
+
+            albumGrid.innerHTML += `
+                <div class="album-card"
+                     onclick="openAlbum('${albumKey}')">
+
+                    <img
+ 		      src="${cover}"
+ 		      loading="lazy"
+  		      alt="Camp Album Cover">
+
+                    <div class="album-overlay">
+                        <h3>${albums[albumKey].title}</h3>
+                        <p>Click to explore memories</p>
+                    </div>
+
+                </div>
+            `;
+        });
+
+        document
+            .querySelectorAll(".album-card")
+            .forEach(card=>{
+                albumObserver.observe(card);
+            });
+
+    })
+    .catch(error=>{
+        console.error("Album loading failed:", error);
+    });
+
+function openAlbum(album){
+
+    if(!albums[album]){
+        return;
+    }
+
+    document.getElementById("albumTitle").innerText =
+        albums[album].title;
+
+    const gallery =
+        document.getElementById("albumGallery");
+
+    gallery.innerHTML = "";
+
+    albums[album].images.forEach(image => {
+
+        gallery.innerHTML += `
+    <img
+        src="${image}"
+        loading="lazy"
+        alt="Camp Memory"
+        onclick="openImage('${image}')">
+`;
+    });
+
+    document.getElementById("albumModal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeAlbum(){
+    document.getElementById("albumModal")
+        .classList.remove("active");
+
+    document.body.style.overflow = "auto";
+}
+
+function openImage(src){
+    document.getElementById("viewerImage").src = src;
+
+    document.getElementById("imageViewer")
+        .classList.add("active");
+}
+
+function closeImage(){
+    document.getElementById("imageViewer")
+        .classList.remove("active");
+}
+
+document.addEventListener("keydown",(e)=>{
+    if(e.key==="Escape"){
+        closeAlbum();
+        closeImage();
+    }
+});
+
+</script>
+
+<script>
+
+const navbar = document.getElementById("navbar");
+const logo = document.getElementById("logoImage");
+
+const heroLogo =
+    "https://i.postimg.cc/rmTzx21S/IMG-5141.png";
+
+const scrolledLogo =
+    "https://i.postimg.cc/CKLpC8V8/Chat-GPT-Image-Jun-10-2026-11-14-07-PM.png";
+
+let lastScroll = 0;
+
+window.addEventListener("scroll", () => {
+
+    let currentScroll = window.pageYOffset;
+
+    // Change logo after hero section
+    if (currentScroll > window.innerHeight * 0.9) {
+        logo.src = scrolledLogo;
+
+        if (currentScroll > lastScroll) {
+            navbar.style.transform = "translateY(-100%)";
+        } else {
+            navbar.style.transform = "translateY(0)";
+        }
+
+    } else {
+
+        logo.src = heroLogo;
+        navbar.style.transform = "translateY(0)";
+    }
+
+    lastScroll = currentScroll;
+});
+
+</script>
+
+<script>
+
+const aboutReveal = document.querySelector(".about");
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        } else {
+            entry.target.classList.remove("show");
+        }
+
+    });
+
+}, {
+    threshold: 0.3
+});
+
+revealObserver.observe(aboutReveal);
+
+</script>
+
+<script>
+
+const albumObserver =
+new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        } else {
+            entry.target.classList.remove("show");
+        }
+
+    });
+
+},{
+    threshold:0.2
+});
+
+</script>
+
+</body>
+</html>
