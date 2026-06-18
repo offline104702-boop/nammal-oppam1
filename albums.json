@@ -1,0 +1,15 @@
+{
+  "camp1": {
+    "title": "Monsoon Camp",
+    "images": [
+      "https://i.postimg.cc/example1.jpg",
+      "https://i.postimg.cc/example2.jpg"
+    ]
+  },
+  "camp2": {
+    "title": "Hilltop Camp",
+    "images": [
+      "https://i.postimg.cc/example3.jpg"
+    ]
+  }
+}
